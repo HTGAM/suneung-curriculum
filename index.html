@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 수능 1년 커리큘럼</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0f13;
+    --bg2: #16161d;
+    --bg3: #1e1e28;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8e6f0;
+    --muted: #7b7890;
+    --dim: #3d3b50;
+
+    --kor: #7c6af7;
+    --kor-soft: rgba(124,106,247,0.12);
+    --math: #f97b4f;
+    --math-soft: rgba(249,123,79,0.12);
+    --eng: #4fccaf;
+    --eng-soft: rgba(79,204,175,0.12);
+    --soc1: #f7c948;
+    --soc1-soft: rgba(247,201,72,0.12);
+    --soc2: #e86eb4;
+    --soc2-soft: rgba(232,110,180,0.12);
+
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 48px 32px 32px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .header-top h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #fff;
+  }
+  .header-top h1 span { color: var(--kor); }
+  .header-subtitle { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .subject-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 1px solid;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px; }
+
+  /* ── TAB NAV ── */
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 28px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 6px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 9px 8px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--bg3); }
+  .tab-btn.on { background: var(--bg3); color: #fff; border: 1px solid var(--border); }
+
+  .panel { display: none; }
+  .panel.on { display: block; }
+
+  /* ── OVERVIEW GRID ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .stat-card .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 26px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-card .lbl { font-size: 12px; color: var(--muted); }
+
+  /* ── PHASE TIMELINE ── */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .phase-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .phase-header {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .phase-header:hover { background: rgba(255,255,255,0.02); }
+  .phase-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 99px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .phase-info h3 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+  .phase-info p { font-size: 12px; color: var(--muted); }
+  .phase-arrow { color: var(--muted); font-size: 13px; transition: transform 0.2s; }
+  .phase-arrow.open { transform: rotate(180deg); }
+
+  .phase-body { display: none; padding: 0 20px 20px; }
+  .phase-body.open { display: block; }
+
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .subject-block {
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    border-left: 3px solid;
+  }
+  .subject-block .sb-name {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .subject-block .sb-content { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+  /* ── DAILY SCHEDULE ── */
+  .daily-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 640px) { .daily-wrap { grid-template-columns: 1fr; } }
+
+  .day-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .day-card-header {
+    padding: 12px 16px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .time-block {
+    display: grid;
+    grid-template-columns: 80px 1fr 56px;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .time-block:last-child { border-bottom: none; }
+  .time-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+  .time-subject { font-size: 12px; font-weight: 500; }
+  .time-dur {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+  }
+  .break-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 56px;
+    gap: 8px;
+    padding: 6px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.015);
+  }
+  .break-row:last-child { border-bottom: none; }
+  .break-lbl { font-size: 11px; color: var(--dim); font-family: 'DM Mono', monospace; }
+  .break-txt { font-size: 11px; color: var(--dim); }
+
+  /* ── SUBJECT CARDS ── */
+  .subject-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .sd-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .sd-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sd-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .sd-title { font-size: 15px; font-weight: 600; color: #fff; }
+  .sd-target { margin-left: auto; font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 99px; }
+  .sd-body { padding: 14px 18px; }
+  .sd-section { margin-bottom: 14px; }
+  .sd-section:last-child { margin-bottom: 0; }
+  .sd-section-label { font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .sd-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .sd-row:last-child { margin-bottom: 0; }
+  .sd-bullet { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); margin-top: 7px; flex-shrink: 0; }
+  .sd-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── CHECKLIST ── */
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .cl-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .cl-header {
+    padding: 12px 16px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cl-progress { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+  .cl-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .cl-item:last-child { border-bottom: none; }
+  .cl-item:hover { background: rgba(255,255,255,0.02); }
+  .cl-box {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid var(--dim);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .cl-box.done { background: #4fccaf; border-color: #4fccaf; }
+  .cl-box.done::after {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 5px;
+    border-left: 1.5px solid #0f0f13;
+    border-bottom: 1.5px solid #0f0f13;
+    transform: rotate(-45deg) translateY(-1px);
+  }
+  .cl-text { font-size: 12px; color: var(--muted); }
+  .cl-text.done { text-decoration: line-through; color: var(--dim); }
+
+  /* ── PROGRESS BAR ── */
+  .pbar-wrap { margin-bottom: 24px; }
+  .pbar-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .pbar-bg { background: var(--bg3); border-radius: 99px; height: 6px; overflow: hidden; border: 1px solid var(--border); }
+  .pbar-fill { height: 6px; border-radius: 99px; transition: width 0.4s; }
+
+  /* ── MONTHLY VIEW ── */
+  .month-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 700px) { .month-grid { grid-template-columns: repeat(2, 1fr); } }
+  .month-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .month-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .month-phase {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .month-items { display: flex; flex-direction: column; gap: 4px; }
+  .month-item {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .month-item::before { content: ''; width: 4px; height: 4px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── TIP BOX ── */
+  .tip-box {
+    background: rgba(124,106,247,0.08);
+    border: 1px solid rgba(124,106,247,0.2);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #c8c0ff;
+    line-height: 1.7;
+  }
+  .tip-box strong { color: #a090ff; font-weight: 600; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 14px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .container { padding: 20px 16px; }
+    header { padding: 28px 20px 20px; }
+    .header-top h1 { font-size: 22px; }
+    .tab-btn { font-size: 11px; padding: 7px 4px; }
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>2026 수능 <span>1년 커리큘럼</span></h1>
+      <div class="header-subtitle">화작 · 미적분 · 생활과윤리 · 사회문화 · 영어 &nbsp;|&nbsp; 목표: 전 과목 3등급 (현재 4~5등급) / 핵심 집중 전략</div>
+    </div>
+    <div class="subject-chips">
+      <span class="chip" style="color:var(--kor);border-color:rgba(124,106,247,0.3);background:var(--kor-soft)">화작</span>
+      <span class="chip" style="color:var(--math);border-color:rgba(249,123,79,0.3);background:var(--math-soft)">미적분</span>
+      <span class="chip" style="color:var(--eng);border-color:rgba(79,204,175,0.3);background:var(--eng-soft)">영어</span>
+      <span class="chip" style="color:var(--soc1);border-color:rgba(247,201,72,0.3);background:var(--soc1-soft)">생윤</span>
+      <span class="chip" style="color:var(--soc2);border-color:rgba(232,110,180,0.3);background:var(--soc2-soft)">사문</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tab-nav">
+    <button class="tab-btn on" onclick="showTab('overview',this)">전체 개요</button>
+    <button class="tab-btn" onclick="showTab('monthly',this)">월별 플랜</button>
+    <button class="tab-btn" onclick="showTab('phases',this)">단계별 커리큘럼</button>
+    <button class="tab-btn" onclick="showTab('daily',this)">하루 시간표</button>
+    <button class="tab-btn" onclick="showTab('subjects',this)">과목별 전략</button>
+    <button class="tab-btn" onclick="showTab('checklist',this)">체크리스트</button>
+  </div>
+
+  <!-- ══ OVERVIEW ══ -->
+  <div id="panel-overview" class="panel on">
+    <div class="stat-row">
+      <div class="stat-card"><div class="num">12</div><div class="lbl">총 학습 개월</div></div>
+      <div class="stat-card"><div class="num">4h</div><div class="lbl">하루 목표 시간</div></div>
+      <div class="stat-card"><div class="num">5</div><div class="lbl">응시 과목 수</div></div>
+      <div class="stat-card"><div class="num">3</div><div class="lbl">목표 등급</div></div>
+    </div>
+
+    <div class="section-label">연간 학습 단계</div>
+    <div class="pbar-wrap" style="margin-bottom:8px">
+      <div class="pbar-label"><span>1단계 — 기초 (1~3월)</span><span style="color:#7c6af7">25%</span></div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:25%;background:var(--kor)"></div></div>
+    </div>
+    <div class="pbar-wrap" style="margin-bottom:8px">
+      <div class="pbar-label"><span>2단계 — 개념 완성 (4~6월)</span><span style="color:var(--math)">50%</span></div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:50%;background:var(--math)"></div></div>
+    </div>
+    <div class="pbar-wrap" style="margin-bottom:8px">
+      <div class="pbar-label"><span>3단계 — 유형·실전 (7~9월)</span><span style="color:var(--eng)">75%</span></div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:75%;background:var(--eng)"></div></div>
+    </div>
+    <div class="pbar-wrap" style="margin-bottom:24px">
+      <div class="pbar-label"><span>4단계 — 마무리 (10~11월)</span><span style="color:var(--soc1)">100%</span></div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:100%;background:var(--soc1)"></div></div>
+    </div>
+
+    <div class="section-label">과목별 하루 투자 시간</div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:24px">
+      <div style="display:grid;grid-template-columns:1fr 80px;padding:10px 18px;border-bottom:1px solid var(--border);font-size:11px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:0.06em">
+        <span>과목</span><span style="text-align:right">목표 시간</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 80px;padding:10px 18px;border-bottom:1px solid var(--border);align-items:center">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:3px;height:16px;background:var(--kor);border-radius:2px"></div>
+          <span style="font-size:13px">국어 (화법과 작문)</span>
+        </div>
+        <span style="text-align:right;font-family:'DM Mono',monospace;font-size:13px;color:var(--kor)">1.0h</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 80px;padding:10px 18px;border-bottom:1px solid var(--border);align-items:center">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:3px;height:16px;background:var(--math);border-radius:2px"></div>
+          <span style="font-size:13px">수학 (개념/기출 반복)</span>
+        </div>
+        <span style="text-align:right;font-family:'DM Mono',monospace;font-size:13px;color:var(--math)">1.5h</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 80px;padding:10px 18px;border-bottom:1px solid var(--border);align-items:center">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:3px;height:16px;background:var(--eng);border-radius:2px"></div>
+          <span style="font-size:13px">영어 (단어 및 구문)</span>
+        </div>
+        <span style="text-align:right;font-family:'DM Mono',monospace;font-size:13px;color:var(--eng)">1.0h</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 80px;padding:10px 18px;align-items:center">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:3px;height:16px;background:var(--muted);border-radius:2px"></div>
+          <span style="font-size:13px">오늘의 복습 및 오답 정리</span>
+        </div>
+        <span style="text-align:right;font-family:'DM Mono',monospace;font-size:13px;color:var(--muted)">0.5h</span>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>핵심 전략:</strong> 하루 4시간의 한정된 시간과 현재 4~5등급 성적을 고려해 <strong>'선택과 집중'</strong>이 필수입니다. 어려운 킬러 문항은 과감히 넘기고 2, 3점 문항과 쉬운 4점 문항을 확실히 다루는 것을 목표로 하세요. 탐구 과목은 평일 자투리 시간이나 주말을 집중적으로 활용해야 합니다.
+    </div>
+  </div>
+
+  <!-- ══ MONTHLY ══ -->
+  <div id="panel-monthly" class="panel">
+    <div class="section-label">월별 학습 포인트</div>
+    <div class="month-grid">
+      <div class="month-card">
+        <div class="month-name">Jan · 1월</div>
+        <div class="month-phase" style="color:var(--kor)">기초 다지기</div>
+        <div class="month-items">
+          <div class="month-item" style="--c:var(--kor)"><span style="width:4px;height:4px;border-radius:50%;background:var(--kor);flex-shrink:0;display:inline-block"></span>국어 문법 기초 + 화작 개념</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--math);flex-shrink:0;display:inline-block"></span>수1 수열·지수로그 복습</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--eng);flex-shrink:0;display:inline-block"></span>영어 단어 1~400</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--soc1);flex-shrink:0;display:inline-block"></span>생윤·사문 교과서 1회독</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-name">Feb · 2월</div>
+        <div class="month-phase" style="color:var(--kor)">기초 마무리</div>
+        <div class="month-items">
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--kor);flex-shrink:0;display:inline-block"></span>화작 유형 파악 시작</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--math);flex-shrink:0;display:inline-block"></span>미적분 극한·미분 개념</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--eng);flex-shrink:0;display:inline-block"></span>영어 문법 기초 완성</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--soc2);flex-shrink:0;display:inline-block"></span>사문 핵심 개념 암기</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-name">Mar · 3월</div>
+        <div class="month-phase" style="color:var(--kor)">3월 모의 대비</div>
+        <div class="month-items">
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--kor);flex-shrink:0;display:inline-block"></span>화작 실전 문제 시작</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--math);flex-shrink:0;display:inline-block"></span>미분 응용·적분 기초</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--eng);flex-shrink:0;display:inline-block"></span>영어 구문 독해 시작</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--soc1);flex-shrink:0;display:inline-block"></span>생윤 주제별 정리</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-name">Apr · 4월</div>
+        <div class="month-phase" style="color:var(--math)">개념 심화</div>
+        <div class="month-items">
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--kor);flex-shrink:0;display:inline-block"></span>독서 비문학 독해 시작</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--math);flex-shrink:0;display:inline-block"></span>미적분 전 범위 개념 완성</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--eng);flex-shrink:0;display:inline-block"></span>유형별 독해 훈련</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--soc2);flex-shrink:0;display:inline-block"></span>사문 도표·자료 해석</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-name">May · 5월</div>
+        <div class="month-phase" style="color:var(--math)">문제 풀이 돌입</div>
+        <div class="month-items">
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--kor);flex-shrink:0;display:inline-block"></span>화작 기출 풀기 시작</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--math);flex-shrink:0;display:inline-block"></span>수학 기출 중위 문제</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--eng);flex-shrink:0;display:inline-block"></span>빈칸추론·순서 집중</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--soc1);flex-shrink:0;display:inline-block"></span>생윤 기출 풀기</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-name">Jun · 6월</div>
+        <div class="month-phase" style="color:var(--math)">6월 평가원 대비</div>
+        <div class="month-items">
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--kor);flex-shrink:0;display:inline-block"></span>국어 실전 모의 연습</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--math);flex-shrink:0;display:inline-block"></span>준킬러 문제 집중</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--eng);flex-shrink:0;display:inline-block"></span>EBS 수능특강 영어</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--soc2);flex-shrink:0;display:inline-block"></span>사문 기출 풀기</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-name">Jul · 7월</div>
+        <div class="month-phase" style="color:var(--eng)">실전 훈련</div>
+        <div class="month-items">
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--kor);flex-shrink:0;display:inline-block"></span>화작 고난도 기출</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--math);flex-shrink:0;display:inline-block"></span>킬러 문제 도전</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--eng);flex-shrink:0;display:inline-block"></span>모의고사 실전 훈련</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--soc1);flex-shrink:0;display:inline-block"></span>생윤·사문 오답 정리</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-name">Aug · 8월</div>
+        <div class="month-phase" style="color:var(--eng)">약점 보완</div>
+        <div class="month-items">
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--kor);flex-shrink:0;display:inline-block"></span>약점 유형 집중 보완</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--math);flex-shrink:0;display:inline-block"></span>수학 총복습 + 오답</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--eng);flex-shrink:0;display:inline-block"></span>EBS 수능완성 영어</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--soc2);flex-shrink:0;display:inline-block"></span>사문 최신 기출</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-name">Sep · 9월</div>
+        <div class="month-phase" style="color:var(--eng)">9월 평가원 대비</div>
+        <div class="month-items">
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--kor);flex-shrink:0;display:inline-block"></span>전 과목 실전 모의</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--math);flex-shrink:4;display:inline-block"></span>시간 관리 연습</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--eng);flex-shrink:0;display:inline-block"></span>영어 듣기 완성</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--soc1);flex-shrink:0;display:inline-block"></span>생윤·사문 개념 재점검</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-name">Oct · 10월</div>
+        <div class="month-phase" style="color:var(--soc1)">마무리 점검</div>
+        <div class="month-items">
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--kor);flex-shrink:0;display:inline-block"></span>화작 최종 마무리</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--math);flex-shrink:0;display:inline-block"></span>고난도 유형 반복</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--eng);flex-shrink:0;display:inline-block"></span>기출 5개년 재풀기</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--soc2);flex-shrink:0;display:inline-block"></span>사문 파이널 정리</div>
+        </div>
+      </div>
+      <div class="month-card">
+        <div class="month-name">Nov · 11월</div>
+        <div class="month-phase" style="color:var(--soc1)">D-DAY 준비</div>
+        <div class="month-items">
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--kor);flex-shrink:0;display:inline-block"></span>오답노트 최종 점검</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--math);flex-shrink:0;display:inline-block"></span>실수 포인트 체크</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--eng);flex-shrink:0;display:inline-block"></span>듣기 마지막 점검</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:var(--soc1);flex-shrink:0;display:inline-block"></span>생윤·사문 핵심 암기</div>
+        </div>
+      </div>
+      <div class="month-card" style="border-color:rgba(247,201,72,0.3)">
+        <div class="month-name">수능 D-DAY</div>
+        <div class="month-phase" style="color:var(--soc1)">수능 당일</div>
+        <div class="month-items">
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:#fff;flex-shrink:0;display:inline-block"></span>전날 오답노트만 가볍게</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:#fff;flex-shrink:0;display:inline-block"></span>평소 루틴 그대로 유지</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:#fff;flex-shrink:0;display:inline-block"></span>쉬운 문제 실수 없이</div>
+          <div class="month-item"><span style="width:4px;height:4px;border-radius:50%;background:#fff;flex-shrink:0;display:inline-block"></span>모든 건 이미 준비됨</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PHASES ══ -->
+  <div id="panel-phases" class="panel">
+    <div class="section-label">4단계 커리큘럼</div>
+    <div class="timeline">
+
+      <!-- 1단계 -->
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <span class="phase-tag" style="background:var(--kor-soft);color:var(--kor);border:1px solid rgba(124,106,247,0.3)">1단계</span>
+          <div class="phase-info">
+            <h3>기초 개념 완성 (1~3월)</h3>
+            <p>모든 과목의 핵심 개념을 처음부터 쌓는 시기. 느려도 괜찮음.</p>
+          </div>
+          <span class="phase-arrow">▼</span>
+        </div>
+        <div class="phase-body open">
+          <div class="subject-grid">
+            <div class="subject-block" style="border-color:var(--kor)">
+              <div class="sb-name" style="color:var(--kor)">국어 — 화법과 작문</div>
+              <div class="sb-content">화작 개념 정리 (화법 파트 5가지 갈래 + 작문 원리)<br>EBSi 기초 국어 강의 수강<br>교과서 화법·작문 단원 정독<br>추천 교재: 신사고 자이스토리 화작</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--math)">
+              <div class="sb-name" style="color:var(--math)">수학 — 미적분</div>
+              <div class="sb-content">수1 (수열, 지수·로그, 삼각함수) 복습<br>수2 (극한, 연속, 미분) 개념 완성<br>미적분 극한·연속·미분 기초<br>추천 교재: 개념원리 or RPM 수2·미적분</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--eng)">
+              <div class="sb-name" style="color:var(--eng)">영어</div>
+              <div class="sb-content">단어 1,200개 암기 (쎄듀 2000 전반)<br>문법 기초: 5형식·시제·준동사·관계사<br>EBSi 기초 영어 강의<br>추천 교재: 어법끝 Start</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--soc1)">
+              <div class="sb-name" style="color:var(--soc1)">생활과 윤리</div>
+              <div class="sb-content">교과서 전 단원 1회독<br>윤리 이론 (공리주의·의무론·덕 윤리 등) 정리<br>핵심 사상가 정리 노트 작성<br>추천 교재: EBS 수능특강 생활과윤리</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--soc2)">
+              <div class="sb-name" style="color:var(--soc2)">사회문화</div>
+              <div class="sb-content">교과서 전 단원 1회독<br>사회·문화 현상의 이해 (기능론·갈등론·상징적 상호작용론)<br>개념어 200개 암기<br>추천 교재: EBS 수능특강 사회문화</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2단계 -->
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <span class="phase-tag" style="background:var(--math-soft);color:var(--math);border:1px solid rgba(249,123,79,0.3)">2단계</span>
+          <div class="phase-info">
+            <h3>개념 심화 + 기출 입문 (4~6월)</h3>
+            <p>개념을 실제 문제에 적용하는 법을 배우는 시기. 6월 모의 기준점 확인.</p>
+          </div>
+          <span class="phase-arrow">▼</span>
+        </div>
+        <div class="phase-body">
+          <div class="subject-grid">
+            <div class="subject-block" style="border-color:var(--kor)">
+              <div class="sb-name" style="color:var(--kor)">국어 — 화법과 작문</div>
+              <div class="sb-content">화작 기출 문제 풀기 시작 (최근 3년)<br>비문학 독해 훈련 추가<br>화법+작문 복합 지문 연습<br>오답 분석 루틴 확립</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--math)">
+              <div class="sb-name" style="color:var(--math)">수학 — 미적분</div>
+              <div class="sb-content">미적분 적분 전 범위 개념 완성<br>수능 중위권 문제 (3점 문항) 집중<br>오답노트 시작<br>추천 교재: 수능특강 수학영역 / 쎈 미적분</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--eng)">
+              <div class="sb-name" style="color:var(--eng)">영어</div>
+              <div class="sb-content">유형별 독해 훈련 (주제·요지·빈칸·순서)<br>EBS 수능특강 영어 시작<br>단어 2000개 완성<br>구문 독해 하루 지문 5개</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--soc1)">
+              <div class="sb-name" style="color:var(--soc1)">생활과 윤리</div>
+              <div class="sb-content">주제별 심화 학습<br>기출 문제 풀기 시작<br>사상가 비교 정리 (칸트 vs 공리주의 등)<br>오답 개념 재정리</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--soc2)">
+              <div class="sb-name" style="color:var(--soc2)">사회문화</div>
+              <div class="sb-content">도표·자료 해석 집중 훈련<br>기출 문제 풀기 시작<br>통계 자료 분석 유형 마스터<br>사회 변동 파트 심화</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3단계 -->
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <span class="phase-tag" style="background:var(--eng-soft);color:var(--eng);border:1px solid rgba(79,204,175,0.3)">3단계</span>
+          <div class="phase-info">
+            <h3>실전 훈련 + 약점 보완 (7~9월)</h3>
+            <p>모의고사 실전 훈련. 9월 평가원으로 최종 점검.</p>
+          </div>
+          <span class="phase-arrow">▼</span>
+        </div>
+        <div class="phase-body">
+          <div class="subject-grid">
+            <div class="subject-block" style="border-color:var(--kor)">
+              <div class="sb-name" style="color:var(--kor)">국어 — 화법과 작문</div>
+              <div class="sb-content">화작 기출 전 문항 소화<br>실전 모의고사 국어 파트 완성<br>시간 배분 전략 확립<br>고난도 지문 반복 학습</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--math)">
+              <div class="sb-name" style="color:var(--math)">수학 — 미적분</div>
+              <div class="sb-content">준킬러·킬러 문제 도전<br>실전 모의고사 수학 타임어택<br>기출 5개년 완전 소화<br>추천 교재: 수능완성 수학 / 킬러 문항집</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--eng)">
+              <div class="sb-name" style="color:var(--eng)">영어</div>
+              <div class="sb-content">EBS 수능완성 영어 시작<br>실전 모의고사 70분 타임어택<br>빈칸·순서·삽입 유형 완성<br>듣기 매일 17문항 연습</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--soc1)">
+              <div class="sb-name" style="color:var(--soc1)">생활과 윤리</div>
+              <div class="sb-content">최신 기출 완전 소화<br>생윤 실전 모의 연습<br>약점 개념 반복 암기<br>파이널 요약 노트 완성</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--soc2)">
+              <div class="sb-name" style="color:var(--soc2)">사회문화</div>
+              <div class="sb-content">자료 해석 오답 집중 공략<br>사문 실전 모의 연습<br>최신 기출 완전 소화<br>파이널 요약 노트 완성</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4단계 -->
+      <div class="phase-card">
+        <div class="phase-header" onclick="togglePhase(this)">
+          <span class="phase-tag" style="background:var(--soc1-soft);color:var(--soc1);border:1px solid rgba(247,201,72,0.3)">4단계</span>
+          <div class="phase-info">
+            <h3>파이널 마무리 (10~11월)</h3>
+            <p>새로운 거 하지 말고 반복. 실수 줄이기가 핵심.</p>
+          </div>
+          <span class="phase-arrow">▼</span>
+        </div>
+        <div class="phase-body">
+          <div class="subject-grid">
+            <div class="subject-block" style="border-color:var(--kor)">
+              <div class="sb-name" style="color:var(--kor)">국어 — 화법과 작문</div>
+              <div class="sb-content">오답노트 최종 점검<br>화작 실수 유형 체크리스트<br>실전 모의 1회/주 유지<br>시간 내 안정적 풀이 확인</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--math)">
+              <div class="sb-name" style="color:var(--math)">수학 — 미적분</div>
+              <div class="sb-content">자주 틀리는 유형 3회 반복<br>계산 실수 체크<br>풀이 흐름 손에 익히기<br>새 교재 사지 말 것</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--eng)">
+              <div class="sb-name" style="color:var(--eng)">영어</div>
+              <div class="sb-content">기출 5개년 재풀기<br>듣기 매일 점검<br>고난도 유형 오답 반복<br>단어 최종 암기 점검</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--soc1)">
+              <div class="sb-name" style="color:var(--soc1)">생활과 윤리</div>
+              <div class="sb-content">요약 노트로 전 범위 빠른 회독<br>사상가 비교표 최종 암기<br>기출 오답 재확인<br>D-7 최종 암기</div>
+            </div>
+            <div class="subject-block" style="border-color:var(--soc2)">
+              <div class="sb-name" style="color:var(--soc2)">사회문화</div>
+              <div class="sb-content">도표 유형 실수 재점검<br>개념어 최종 암기<br>기출 오답 재확인<br>D-7 최종 암기</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ DAILY ══ -->
+  <div id="panel-daily" class="panel">
+    <div class="section-label">하루 시간표</div>
+    <div class="daily-wrap">
+      <!-- 평일 -->
+      <div class="day-card">
+        <div class="day-card-header">평일 (월~금) — 약 4시간 집중</div>
+        <div class="time-block">
+          <span class="time-label">등하교/휴식</span>
+          <span class="time-subject" style="color:var(--muted)">영어 단어 암기 (자투리 시간)</span>
+          <span class="time-dur">—</span>
+        </div>
+        <div class="time-block">
+          <span class="time-label">18:00</span>
+          <span class="time-subject" style="color:var(--math)">수학 (개념 이해 및 기본 기출)</span>
+          <span class="time-dur">1.5h</span>
+        </div>
+        <div class="break-row">
+          <span class="break-lbl">19:30</span>
+          <span class="break-txt">휴식 시간</span>
+          <span class="break-lbl" style="text-align:right">15m</span>
+        </div>
+        <div class="time-block">
+          <span class="time-label">19:45</span>
+          <span class="time-subject" style="color:var(--kor)">국어 (매일 지문 2~3개 완벽 분석)</span>
+          <span class="time-dur">1h</span>
+        </div>
+        <div class="break-row">
+          <span class="break-lbl">20:45</span>
+          <span class="break-txt">휴식 시간</span>
+          <span class="break-lbl" style="text-align:right">15m</span>
+        </div>
+        <div class="time-block">
+          <span class="time-label">21:00</span>
+          <span class="time-subject" style="color:var(--eng)">영어 (구문 독해 및 쉬운 유형)</span>
+          <span class="time-dur">1h</span>
+        </div>
+        <div class="time-block">
+          <span class="time-label">22:00</span>
+          <span class="time-subject" style="color:var(--muted)">오답 정리 및 학습 플래너 작성</span>
+          <span class="time-dur">30m</span>
+        </div>
+        <div class="time-block">
+          <span class="time-label">22:30</span>
+          <span class="time-subject" style="color:var(--muted)">자유 시간 및 취침 준비</span>
+          <span class="time-dur">—</span>
+        </div>
+      </div>
+
+      <!-- 주말 -->
+      <div class="day-card">
+        <div class="day-card-header">주말 (토~일) — 복습 + 모의</div>
+        <div class="time-block">
+          <span class="time-label">07:00</span>
+          <span class="time-subject" style="color:var(--eng)">영어 단어 주간 복습</span>
+          <span class="time-dur">30m</span>
+        </div>
+        <div class="time-block">
+          <span class="time-label">07:30</span>
+          <span class="time-subject" style="color:var(--kor)">국어 실전 모의 (토)</span>
+          <span class="time-dur">80m</span>
+        </div>
+        <div class="time-block">
+          <span class="time-label">07:30</span>
+          <span class="time-subject" style="color:var(--math)">수학 실전 모의 (일)</span>
+          <span class="time-dur">100m</span>
+        </div>
+        <div class="break-row">
+          <span class="break-lbl">09:30</span>
+          <span class="break-txt">오답 분석</span>
+          <span class="break-lbl" style="text-align:right">1h</span>
+        </div>
+        <div class="time-block">
+          <span class="time-label">10:30</span>
+          <span class="time-subject" style="color:var(--soc1)">생윤 + 사문 주간 복습</span>
+          <span class="time-dur">2h</span>
+        </div>
+        <div class="break-row">
+          <span class="break-lbl">12:30</span>
+          <span class="break-txt">점심</span>
+          <span class="break-lbl" style="text-align:right">1h</span>
+        </div>
+        <div class="time-block">
+          <span class="time-label">13:30</span>
+          <span class="time-subject" style="color:var(--math)">수학 취약 유형 집중</span>
+          <span class="time-dur">1.5h</span>
+        </div>
+        <div class="time-block">
+          <span class="time-label">15:00</span>
+          <span class="time-subject" style="color:var(--eng)">영어 모의 + 오답</span>
+          <span class="time-dur">1.5h</span>
+        </div>
+        <div class="break-row">
+          <span class="break-lbl">16:30</span>
+          <span class="break-txt">휴식</span>
+          <span class="break-lbl" style="text-align:right">—</span>
+        </div>
+        <div style="padding:12px 16px;font-size:12px;color:var(--muted);line-height:1.7">
+          주말은 새 내용보다 <span style="color:var(--text);font-weight:500">복습·오답 분석</span>에 집중.<br>
+          월 2회 이상 전 과목 실전 모의고사 권장.
+        </div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:20px">
+      <strong>시간 관리 팁:</strong> 하교 후 시간인 저녁 시간을 온전히 집중하는 4시간 루틴입니다. 중간중간 15분 휴식을 두어 뇌가 지치지 않게 하고, 영단어나 탐구 인강은 등하교 및 쉬는 시간 등 자투리 시간을 100% 활용하세요. 주말은 부족했던 탐구 과목을 집중적으로 보완해야 합니다.
+    </div>
+  </div>
+
+  <!-- ══ SUBJECTS ══ -->
+  <div id="panel-subjects" class="panel">
+    <div class="section-label">과목별 세부 전략</div>
+    <div class="subject-detail-grid">
+
+      <div class="sd-card">
+        <div class="sd-header">
+          <div class="sd-dot" style="background:var(--kor)"></div>
+          <span class="sd-title">국어 — 화법과 작문</span>
+          <span class="sd-target" style="background:var(--kor-soft);color:var(--kor)">목표 3등급 (현재 4~5)</span>
+        </div>
+        <div class="sd-body">
+          <div class="sd-section">
+            <div class="sd-section-label">핵심 전략</div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">화작은 문학·비문학보다 훨씬 접근하기 쉬운 파트. 노베이스도 3개월이면 안정권 가능.</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">화법 유형: 대화·토론·발표 지문 → 말하기 방식·태도 분석이 핵심.</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">작문 유형: 글쓰기 계획·조건·수정이 핵심. 선택지 비교법 훈련 필수.</div></div>
+          </div>
+          <div class="sd-section">
+            <div class="sd-section-label">추천 교재</div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">EBS 수능특강 국어 (화법과 작문)</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">자이스토리 국어 화법과 작문 (기출)</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">강의: EBSi 국어 무료 강의 우선</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sd-card">
+        <div class="sd-header">
+          <div class="sd-dot" style="background:var(--math)"></div>
+          <span class="sd-title">수학 — 미적분</span>
+          <span class="sd-target" style="background:var(--math-soft);color:var(--math)">목표 3등급 (현재 4~5)</span>
+        </div>
+        <div class="sd-body">
+          <div class="sd-section">
+            <div class="sd-section-label">핵심 전략</div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">노베이스라면 수1·수2 복습이 먼저. 미적분은 수2 위에서 시작됨.</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">개념 이해 후 유사 문제 10개 이상 반복. 수학은 손이 기억해야 함.</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">오답노트 필수. 왜 틀렸는지 서술하며 정리.</div></div>
+          </div>
+          <div class="sd-section">
+            <div class="sd-section-label">추천 교재</div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">개념원리 미적분 (기초)</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">RPM 미적분 (유형 연습)</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">EBS 수능특강·완성 수학</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">강의: 현우진(메가) or 정승제(이투스)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sd-card">
+        <div class="sd-header">
+          <div class="sd-dot" style="background:var(--eng)"></div>
+          <span class="sd-title">영어</span>
+          <span class="sd-target" style="background:var(--eng-soft);color:var(--eng)">목표 3등급 (현재 4~5)</span>
+        </div>
+        <div class="sd-body">
+          <div class="sd-section">
+            <div class="sd-section-label">핵심 전략</div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">단어 > 구문 > 유형 순서 절대 지키기. 단어 모르면 아무것도 안 됨.</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">듣기 17문항은 매일 10분 연습으로 거의 만점 가능. 절대 포기 금지.</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">EBS 연계 교재 반드시 학습. 실제 수능에 지문이 연계됨.</div></div>
+          </div>
+          <div class="sd-section">
+            <div class="sd-section-label">추천 교재</div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">쎄듀 수능 영단어 2000</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">어법끝 Start (문법)</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">EBS 수능특강·완성 영어</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">강의: EBSi 무료 or 조정식(메가)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sd-card">
+        <div class="sd-header">
+          <div class="sd-dot" style="background:var(--soc1)"></div>
+          <span class="sd-title">생활과 윤리</span>
+          <span class="sd-target" style="background:var(--soc1-soft);color:var(--soc1)">목표 3등급 (현재 4~5)</span>
+        </div>
+        <div class="sd-body">
+          <div class="sd-section">
+            <div class="sd-section-label">핵심 전략</div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">암기 과목이지만 단순 암기 NO. 사상가들의 논리 흐름을 이해해야 함.</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">공리주의 vs 의무론 vs 덕 윤리 비교표 작성 필수.</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">생명윤리·정보윤리·환경윤리 파트는 현대 이슈와 연결해서 이해.</div></div>
+          </div>
+          <div class="sd-section">
+            <div class="sd-section-label">추천 교재</div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">EBS 수능특강 생활과 윤리</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">마더텅 생활과 윤리 (기출)</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">강의: EBSi or 황인희(이투스)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sd-card">
+        <div class="sd-header">
+          <div class="sd-dot" style="background:var(--soc2)"></div>
+          <span class="sd-title">사회문화</span>
+          <span class="sd-target" style="background:var(--soc2-soft);color:var(--soc2)">목표 3등급 (현재 4~5)</span>
+        </div>
+        <div class="sd-body">
+          <div class="sd-section">
+            <div class="sd-section-label">핵심 전략</div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">도표·자료 해석 문항이 킬러. 이 유형 전용 훈련 필수.</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">기능론·갈등론·상징적 상호작용론 세 관점 완벽 구분.</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">사회 변동 파트 (진화론·순환론·기능론·갈등론) 혼동 주의.</div></div>
+          </div>
+          <div class="sd-section">
+            <div class="sd-section-label">추천 교재</div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">EBS 수능특강 사회문화</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">마더텅 사회문화 (기출)</div></div>
+            <div class="sd-row"><div class="sd-bullet"></div><div class="sd-text">강의: EBSi or 이지영(메가)</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ CHECKLIST ══ -->
+  <div id="panel-checklist" class="panel">
+    <div class="section-label">단계별 체크리스트</div>
+    <div class="checklist-grid">
+
+      <div class="cl-card">
+        <div class="cl-header">
+          <span style="color:var(--kor)">1단계 — 기초 (1~3월)</span>
+          <span class="cl-progress" id="p1-prog">0/8</span>
+        </div>
+        <div class="cl-item" onclick="chk(this,'p1')"><div class="cl-box"></div><span class="cl-text">교재 5권 구매 완료 (과목별 1권씩)</span></div>
+        <div class="cl-item" onclick="chk(this,'p1')"><div class="cl-box"></div><span class="cl-text">EBSi 수강 등록 완료</span></div>
+        <div class="cl-item" onclick="chk(this,'p1')"><div class="cl-box"></div><span class="cl-text">영어 단어 1,000개 이상 암기</span></div>
+        <div class="cl-item" onclick="chk(this,'p1')"><div class="cl-box"></div><span class="cl-text">수1·수2 핵심 개념 복습 완료</span></div>
+        <div class="cl-item" onclick="chk(this,'p1')"><div class="cl-box"></div><span class="cl-text">미적분 극한·미분 개념 완성</span></div>
+        <div class="cl-item" onclick="chk(this,'p1')"><div class="cl-box"></div><span class="cl-text">화작 개념 및 유형 파악 완료</span></div>
+        <div class="cl-item" onclick="chk(this,'p1')"><div class="cl-box"></div><span class="cl-text">생윤·사문 교과서 1회독 완료</span></div>
+        <div class="cl-item" onclick="chk(this,'p1')"><div class="cl-box"></div><span class="cl-text">3월 모의고사 응시 및 분석</span></div>
+      </div>
+
+      <div class="cl-card">
+        <div class="cl-header">
+          <span style="color:var(--math)">2단계 — 심화 (4~6월)</span>
+          <span class="cl-progress" id="p2-prog">0/7</span>
+        </div>
+        <div class="cl-item" onclick="chk(this,'p2')"><div class="cl-box"></div><span class="cl-text">미적분 전 범위 개념 완성</span></div>
+        <div class="cl-item" onclick="chk(this,'p2')"><div class="cl-box"></div><span class="cl-text">영어 단어 2,000개 완성</span></div>
+        <div class="cl-item" onclick="chk(this,'p2')"><div class="cl-box"></div><span class="cl-text">EBS 수능특강 영어 완료</span></div>
+        <div class="cl-item" onclick="chk(this,'p2')"><div class="cl-box"></div><span class="cl-text">화작 기출 3년치 소화</span></div>
+        <div class="cl-item" onclick="chk(this,'p2')"><div class="cl-box"></div><span class="cl-text">생윤·사문 기출 풀기 시작</span></div>
+        <div class="cl-item" onclick="chk(this,'p2')"><div class="cl-box"></div><span class="cl-text">수학 중위 문제 (3점) 안정화</span></div>
+        <div class="cl-item" onclick="chk(this,'p2')"><div class="cl-box"></div><span class="cl-text">6월 평가원 응시 및 분석</span></div>
+      </div>
+
+      <div class="cl-card">
+        <div class="cl-header">
+          <span style="color:var(--eng)">3단계 — 실전 (7~9월)</span>
+          <span class="cl-progress" id="p3-prog">0/7</span>
+        </div>
+        <div class="cl-item" onclick="chk(this,'p3')"><div class="cl-box"></div><span class="cl-text">EBS 수능완성 영어 완료</span></div>
+        <div class="cl-item" onclick="chk(this,'p3')"><div class="cl-box"></div><span class="cl-text">수학 기출 5개년 소화</span></div>
+        <div class="cl-item" onclick="chk(this,'p3')"><div class="cl-box"></div><span class="cl-text">전 과목 실전 모의 2회 이상</span></div>
+        <div class="cl-item" onclick="chk(this,'p3')"><div class="cl-box"></div><span class="cl-text">영어 듣기 17문항 매일 연습 정착</span></div>
+        <div class="cl-item" onclick="chk(this,'p3')"><div class="cl-box"></div><span class="cl-text">생윤·사문 파이널 요약 노트 완성</span></div>
+        <div class="cl-item" onclick="chk(this,'p3')"><div class="cl-box"></div><span class="cl-text">약점 유형 집중 보완 완료</span></div>
+        <div class="cl-item" onclick="chk(this,'p3')"><div class="cl-box"></div><span class="cl-text">9월 평가원 응시 및 분석</span></div>
+      </div>
+
+      <div class="cl-card">
+        <div class="cl-header">
+          <span style="color:var(--soc1)">4단계 — 마무리 (10~11월)</span>
+          <span class="cl-progress" id="p4-prog">0/6</span>
+        </div>
+        <div class="cl-item" onclick="chk(this,'p4')"><div class="cl-box"></div><span class="cl-text">오답노트 전 과목 최종 점검</span></div>
+        <div class="cl-item" onclick="chk(this,'p4')"><div class="cl-box"></div><span class="cl-text">영어 기출 5개년 재풀기</span></div>
+        <div class="cl-item" onclick="chk(this,'p4')"><div class="cl-box"></div><span class="cl-text">수학 자주 틀리는 유형 3회 반복</span></div>
+        <div class="cl-item" onclick="chk(this,'p4')"><div class="cl-box"></div><span class="cl-text">생윤·사문 핵심 암기 최종 확인</span></div>
+        <div class="cl-item" onclick="chk(this,'p4')"><div class="cl-box"></div><span class="cl-text">실전 모의 주 1회 유지</span></div>
+        <div class="cl-item" onclick="chk(this,'p4')"><div class="cl-box"></div><span class="cl-text">수능 당일 루틴 확정</span></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('panel-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+function togglePhase(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.phase-arrow');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+function chk(item, phaseId) {
+  const box = item.querySelector('.cl-box');
+  const text = item.querySelector('.cl-text');
+  box.classList.toggle('done');
+  text.classList.toggle('done');
+  const card = item.closest('.cl-card');
+  const done = card.querySelectorAll('.cl-box.done').length;
+  const total = card.querySelectorAll('.cl-box').length;
+  document.getElementById(phaseId + '-prog').textContent = done + '/' + total;
+}
+</script>
+</body>
+</html>
